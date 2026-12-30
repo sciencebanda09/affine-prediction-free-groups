@@ -1,0 +1,11 @@
+# Zenodo upload-only files
+/zenodo.json
+/zenodo-upload.zip
+/affine-prediction-source.zip
+/ZENODO_DESCRIPTION.md
+/ZENODO_FILES_SHA256.json
+
+# Figure previews are already included with the LaTeX source
+/assets/
+
+/zenodo-creators.json

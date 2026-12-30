@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Phase Transitions in Affine Prediction on Free Groups"
+authors:
+  - family-names: Dev
+    given-names: Shashank
+    orcid: "https://orcid.org/0009-0008-7568-4036"
+    affiliation: "Syntheta AI"
+  - family-names: Aditya
+    given-names: Jay
+    affiliation: "University of Windsor"
+  - family-names: Singh
+    given-names: Hardit
+    affiliation: "Purdue University"
+type: article
+date-released: "2026-12-31"
+abstract: >-
+  We study affine prediction of measurable finite-dimensional encodings of
+  Bernoulli configurations on free groups under a sign-separation constraint.
+  We determine optimal error in ranks two through six, prove strict improvement
+  from rank seven onward, locate an expansion transition, and characterize an
+  asymptotic relative-entropy cost for certifying its sharp correction.
+keywords:
+  - free groups
+  - affine prediction
+  - entropy
+  - Bernoulli shifts
+  - spectral theory
+  - Lean
