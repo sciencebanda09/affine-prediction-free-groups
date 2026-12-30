@@ -1,0 +1,371 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1.03in]{geometry}
+\usepackage{graphicx,amsmath,amsthm,amssymb,booktabs,microtype}
+\usepackage[hidelinks,pdfauthor={Shashank Dev, Jay Aditya, Hardit Singh},pdftitle={Phase transitions in affine prediction on free groups}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\J}{\mathcal J}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\R}{\mathbb R}
+\title{Phase transitions in affine prediction on free groups}
+\author{Shashank Dev\\[-1pt]\small Syntheta AI\\[-1pt]\footnotesize\texttt{ctoshashank@synthetaai.com}
+\and Jay Aditya\\[-1pt]\small University of Windsor\\[-1pt]\footnotesize\texttt{Adityaj@uwindsor.ca}
+\and Hardit Singh\\[-1pt]\small Purdue University\\[-1pt]\footnotesize\texttt{Sing2850@purdue.edu}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Assign independent fair signs to the vertices of a free group.
+Encode the configuration in a Euclidean unit ball of arbitrary finite dimension so that opposite
+signs at the identity have images at distance at least one.
+How accurately can nonexpansive affine maps predict the encoding after
+one generator step? In rank $b\ge2$ the optimal worst-generator
+root mean square error equals $(\sqrt{2b-1}-1)/(2\sqrt b)$ for
+$b\le6$ and is strictly smaller for $b\ge7$. The same infimum holds
+for uniform error. Allowing expansion produces a single transition
+to equality in each higher rank. Writing $q=2b-1$, we locate the
+transition in operator norm at $\sqrt q/3-(1436/3645)q^{-1/2}+\Theta(q^{-3/2})$.
+The transition also has an information cost. We determine
+the least relative entropy of a certifying sign law on the
+second shell from an iid law, as a function of the first
+correction. At the sharp correction, even optimizing over
+all product laws costs asymptotically
+$1/10+(9/10)\log(9/10)$ nats per generator. A parity constraint
+on the row counts gives the lower bound. A reweighted Poisson
+law attains it. At every finite rank above six, all exact
+certificates have the same one-site probabilities.
+\end{abstract}
+
+\section{Introduction}
+A scalar observable of a Bernoulli shift can be made nearly constant
+by reducing its amplitude. Requiring recovery of the sign at the
+identity prevents this degeneration. Even with this constraint an
+encoder may store a whole ball of signs and reweight the information
+according to distance. We ask when this strategy is optimal among
+all finite-dimensional encoders, including nonlinear ones.
+
+Two classical facts suggest a comparison value. Off the constants the
+Bernoulli Koopman representation splits into regular representations
+\cite{seward}. On a regular tree of degree $q+1$ the adjacency
+spectral radius is $2\sqrt q$ \cite[Theorem 3]{kesten}. For comparison, Backhausz,
+Szegedy and Vir\'ag \cite{bsvfact} obtain sharp correlation decay for
+factors of independent labels on regular trees. Backhausz and
+Vir\'ag \cite{bvfact} characterize the possible spectral measures
+on vertex-transitive graphs. Backhausz, Gerencs\'er and Harangi
+\cite{bgh} derive entropy inequalities for factors with reduced
+symmetry. Our constraint couples the output to a prescribed input
+sign, even on null sets. The encoder has access to
+the generator labels. The corresponding
+energy bound depends on the variance of the encoder. Sign separation
+alone allows variance as small as $1/4$, attained by half the sign at
+the identity, whereas the ball construction uses squared norm $1/2$.
+The question is whether one can lower the variance while keeping
+the energy close enough to the spectral bound to improve the error.
+
+The sign constraint gives simultaneous inequalities on Walsh
+coefficients. Averaging over biased signs puts a potential on each
+tree, constant except at finitely many marked vertices. A ground
+state transform \cite[Section 2.2]{kpp} gives equality through
+degree twelve. In higher degrees, singleton and pair coordinates
+improve the error. The proof controls the mass on an arbitrary
+marked set by deleting incoming edges and bounding the largest
+coordinate separately.
+
+Theorem~\ref{flux} gives an explicit quadratic lower bound
+for the critical norm. At every site two complementary characters
+on a star pay for cut losses on adjacent pairs. To see what a
+matching lower bound on the error requires, we express it as the
+existence of a law on sign configurations (Theorem~\ref{dual}).
+The singleton and pair tests restrict the mean number of negative
+signs in a row of the second shell. The star test imposes a lower
+bound on the probability of an odd count. At the transition the
+two constraints force a Bernoulli count, while independent rare
+signs would give a Poisson count. Theorem~\ref{entropy} quantifies
+the resulting entropy gap. The entropy here measures dependence in a certificate.
+
+To prove sharpness for all placements of marks, we redistribute
+the cost of shared neighbors along a forest, use a uniform
+interpolation inequality at intermediate densities, and invoke a
+tree rearrangement at large densities. Theorem~\ref{finite}
+localizes the normalized threshold with error at most $1/(n+2)$
+at radius $n$. At the exact transition all certifying laws have
+identical one-site probabilities, determined by the distance
+from the identity (Theorem~\ref{rigidity}).
+
+\subsection*{Methodology}
+Shashank Dev investigated the variational problem in \cite{draft},
+worked through the Walsh reduction, compactness and localization
+arguments, and derived the rank bounds, limiting profile and entropy
+estimates. He checked the proofs, references and verification code.
+
+We used OpenAI Codex in three areas. For manuscript preparation, it
+assisted with drafting, revision, literature searches and reference checks.
+For proof development and review, it proposed arguments for the marked-tree
+bounds, limiting profile, entropy constructions and finite-rank analysis,
+including the cutoff, rigidity and common-bias estimates. For computation,
+it wrote plotting and verification code and assisted with Lean formalization.
+
+The paper gives analytic proofs. Supplementary checks include
+exact algebraic checks for the interpolation step, symbolic identities
+for the upper constructions and tests of the numerical constants.
+Lean proofs cover selected algebraic inequalities, a comparison-root
+limit, mixed-noise and marginal estimates, the cut bound, the two excess comparisons and the passage from edge
+estimates to the global inequality on a bounded-degree tree.
+These checks do not formalize the full argument.
+
+\section{Statement}
+Let $G$ be free of rank $b\ge2$, with standard symmetric generators
+$S$, $D=|S|=2b$ and $q=D-1$. Write $e$ for the identity,
+$|g|$ for word length and $x_+=\max(x,0)$. Fix $K\ge1$. On the fair product space
+$\Omega=\{-1,1\}^G$ use $(sx)_g=x_{gs}$. A measurable map $f$ into
+a finite-dimensional Euclidean unit ball must satisfy
+$\|f(x)-f(y)\|\ge1$ whenever $x_e\ne y_e$. Define
+\[
+ E(K)=\inf_{f,A_s,b_s}\max_{s\in S}
+ \left(\int\|f(sx)-A_sf(x)-b_s\|^2\,d\mu(x)\right)^{1/2},
+ \qquad \|A_s\|\le K .
+\]
+Here $\mu$ is the fair product law. The dimension is unrestricted.
+Uniform error replaces the integral norm by the supremum over
+all configurations. We score the raw affine output. Put
+$T(K)=(\sqrt q-K)_+/\sqrt{2D}$.
+
+\begin{theorem}\label{main}
+For $2\le b\le6$ and all $K\ge1$ one has $E(K)=T(K)$.
+In particular
+\[
+ E(1)^2=\frac{6-\sqrt{11}}{12}\qquad(b=6).
+\]
+For every $b\ge7$ there exists a unique boundary
+$\frac{\sqrt q(q-1)}{3q+1}<K_c\le\sqrt q/3$ such that $E(K)<T(K)$ on $[1,K_c)$
+and $E(K)=T(K)$ for $K\ge K_c$.
+The lower endpoint exceeds one for $q\ge13$. On $[1,\sqrt q)$ the ratio $E(K)/T(K)$ is nondecreasing,
+strictly increasing prior to the boundary. All error values are
+unchanged on replacing RMS by uniform error.
+\end{theorem}
+
+\begin{theorem}\label{profile}
+For $q\ge13$, $K\ge1$, $y=K/\sqrt q$, put
+\[
+ \Phi(y)=\min\left\{\frac{(1-y^2)_+}{4},
+                         \frac{(1-y)_+^2}{2}\right\}.
+\]
+Then
+\[
+ \frac{q}{q+1}\Phi(y)\le E(K)^2\le\Phi(y).
+\]
+For $q\ge100$ the boundary satisfies
+\[
+ \frac1{8q}\le\frac13-\frac{K_c}{\sqrt q}
+ <\frac4{3(3q+1)}.
+\]
+\end{theorem}
+Thus the squared error differs from the limiting profile by at
+most $1/(4(q+1))$ (Figure~\ref{fig:phase}) uniformly on $y\ge1/\sqrt q$. The bound on the
+transition is a separate assertion. Uniform convergence of values
+alone would not locate the onset of exact equality.
+
+In particular, the sharper asymptotic result proved in
+Section~\ref{sec:local} is
+\[
+ K_c=\frac{\sqrt q}{3}-\frac{1436}{3645\sqrt q}
+      +\Theta(q^{-3/2}).
+\]
+Sections 12--16 of the project manuscript \cite{draft} gave the
+Walsh reduction, comparison, compactness argument and
+inverse-square localization of the squared error, as well as
+equality through rank five and strict inequality at $K=1$ from
+rank seven on. Here we also localize the onset of equality,
+which requires control of the excess above the spectral bound. We give the reductions here to isolate
+the rank-six and sensitivity arguments. No classification of arbitrary group
+actions or of nonlinear predictors is intended.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{profile.pdf}
+\caption{Left, the solid lower envelope gives the limiting profile.
+The slope changes from $-1/6$ to $-2/3$. Right, the difference
+between the two sides of \eqref{margin2} as a function of the
+attenuation $T$ and marked-child fraction $z$. The surface
+touches zero at $(T,z)=(1,0),(1,1)$ on the boundary.}
+\label{fig:phase}
+\end{figure}
+
+\section{Masses and the tree comparison}
+Let $\mathcal I$ consist of the nonempty finite subsets of $G$,
+$\chi_A(x)=\prod_{g\in A}x_g$, and $v_A=\sqrt{p_A}$.
+Admissible nonnegative masses $p\in\cC$ satisfy
+\[
+ V=\sum_Ap_A\le1,\qquad C_z=\sum_{\chi_A(z)=-1}p_A\ge1/4
+ \quad(z_e=-1).
+\]
+With $L_s=\sum_A(v_{As^{-1}}-K v_A)_+^2$, the reduction is
+\[
+ E(K)^2=\inf_{p\in\cC}\J_K(p),\qquad
+ \J_K(p)=D^{-1}\sum_s L_s .
+\]
+Indeed, take $p_A$ equal to the squared norm of the Walsh coefficient
+of $f$. The characters, including the constant, form an orthonormal
+basis by finite Fourier inversion \cite[Chapter 1]{odonnell} and density of cylinder functions.
+For fixed $z$, multiplication by $z$ preserves product measure and
+flips the identity sign when $z_e=-1$. Parseval applied to $f(x)-f(xz)$ gives $4C_z\ge1$.
+The forecast coefficient at $A$ gives a discrepancy at least
+$(v_{As^{-1}}-Kv_A)_+$ by the reverse triangle inequality.
+Conversely move omitted mass to $\{e\}$ on truncating, preserving
+the cuts. The amplitudes converge in $\ell_2$, hence so do the
+discrepancy lists. For finite support use coordinates $v_A\chi_A$.
+Predict coordinate $A$ from $As$ with gain $\min(K,v_A/v_{As})$,
+using zero when $v_{As}=0$. Right translation is injective, so
+the resulting weighted partial permutation has norm at most $K$. The squared error is $L_s$ at every
+point. To equalize directions, concatenate all signed basis permutations
+of this model with equal weights whose squares sum to one, permuting
+the inputs and generator labels accordingly. Indeed, for a signed
+permutation $\sigma$, put $(U_\sigma x)_g=x_{\sigma(g)}$.
+Then $U_\sigma(sx)=\sigma^{-1}(s)U_\sigma x$, and
+$\sigma^{-1}(s)$ is uniform on $S$ under uniform averaging. The block diagonal
+heads preserve the norm budget and the squared error becomes $\J_K$.
+
+Each right translation orbit is a $D$-regular tree since the stabilizer
+of a finite nonempty set is finite and the group is torsion free.
+Orient each tree away from an end. Parent and child lists have
+norms $\sqrt{qV}$ and $\sqrt V$. Their difference after multiplying
+the child list by $K$ and taking the positive part gives
+\begin{equation}\label{bulk}
+ D\J_K(p)\ge(\sqrt q-K)_+^2 V .
+\end{equation}
+For the complementary upper comparison choose weights
+$w_g\propto q^{-|g|/2}$ in $B_n$, zero outside, with squared sum one.
+At $g\in B_n$ transmit the basis vector of the tuple
+$(x_{t^{-1}g})_{t\in B_n}$ times $w_g/\sqrt2$. Here $B_n$ is the word ball of radius $n$ about $e$. Every tuple includes
+the identity sign, giving separation. Copy from $gs$ with gain
+$\min(K,w_g/w_{gs})$ or zero at a missing input. For each direction
+the squared error is
+\[
+ \frac12\sum_g(w_g-Kw_{gs})_+^2
+ =\frac{1+(n/q)(\sqrt q-K)_+^2}{2(1+nD/q)} .
+\]
+Indeed $q^j$ words on shell $j$ move outward in a fixed direction,
+including $j=0$, and inward steps cost zero. This proves $E\le T$.
+
+\section{A sensitivity comparison}
+On each unoriented edge put the larger endpoint amplitude in a list
+$X$ and the smaller in $Y$. For $K\ge1$,
+\[
+ H_K:=\sqrt{D\J_K(p)}=\|(X-KY)_+\|_2,\qquad
+ \|X\|^2+\|Y\|^2=DV .
+\]
+For nonzero summable masses $\|Y\|<\sqrt V$. In fact
+$\|Y\|^2$ is bounded by the sum of the child masses for any orientation
+away from ends. There is an edge of unequal amplitudes, since no
+nonzero constant is square summable on a tree. Choose the end on its
+smaller side, so the child on this edge is strictly larger.
+
+For $1\le K<L<\sqrt q$, Lipschitz continuity of positive parts and
+\eqref{bulk} give
+\[
+ H_L\ge H_K-(L-K)\|Y\|
+ >H_K-(L-K)\sqrt V
+ \ge H_K\frac{\sqrt q-L}{\sqrt q-K}.
+\]
+Taking infima proves weak monotonicity of $E/T$. Also $E$ is
+$1/\sqrt D$-Lipschitz here since $V\le1$.
+Strictness after taking infima requires an additional argument.
+
+\begin{lemma}\label{attain}
+If $E(L)<T(L)$, the mass infimum at $L$ is attained.
+\end{lemma}
+\begin{proof}
+Take a minimizing sequence and extract a coordinatewise limit $p$,
+passing also to a limit $V_*$ of the total masses. Put
+$M=V_*-\sum_Ap_A$. Fix the signs inside $B_n$ with $z_e=-1$,
+randomizing the rest independently and fairly. Every character
+meeting the exterior has probability $1/2$ of contributing. Passing
+first to the sequence limit and then to $n\to\infty$ gives
+$C_z(p)\ge1/4-M/2$.
+
+The amplitudes $v_j$ converge weakly in $\ell_2$ to $v=\sqrt p$.
+Write $w_j=|v_j-v|$ componentwise. Then $\|w_j\|^2\to M$ and
+\[
+ \J_L(p_j)=\J_L(p)+\J_L(w_j^2)+o(1).
+\]
+Indeed $\min(v_j,v)\to v$ in norm by domination, so
+$v_j=v+w_j+o_{\ell_2}(1)$. For a finitely supported approximation
+to $v$, only finitely many incident edges interact with $w_j$,
+whose entries there vanish in the limit. Pass to $v$ by the uniform
+$(1+L)$-Lipschitz bound on the square root of the averaged energy
+on amplitudes and boundedness of their norms.
+
+Set $\lambda=(\sqrt q-L)^2/D$. By \eqref{bulk},
+$E(L)^2\ge\J_L(p)+\lambda M$, so $M<1/2$. Rescale $p$ by
+$1/(1-2M)$. The cuts hold, and if its mass exceeds one its energy
+exceeds $\lambda$ by \eqref{bulk}. In either case
+$\J_L(p)\ge(1-2M)E(L)^2$. Thus $(\lambda-2E(L)^2)M\le0$,
+forcing $M=0$ and proving attainment.
+\end{proof}
+Using this minimizer in the strict comparison for $H_L$ proves
+strict increase whenever $E(L)<T(L)$. It also shows directly that
+no mass minimizer exists at any $L>1$ below $\sqrt q$ for which
+equality already holds at some smaller $K$.
+
+\input{marks}
+\input{forest}
+\input{extremal}
+\input{dual}
+\input{information}
+\input{local}
+\input{finite}
+\input{rigidity}
+\paragraph{Funding.} This research received no funding.
+\paragraph{Competing interests.} At Syntheta AI, Shashank Dev is Chief Technology Officer, Jay Aditya is Chief Executive Officer and Hardit Singh is Chief Operating Officer.
+\paragraph{Data availability.} All inputs for the rank certificate appear in the text.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{bgh} \'A. Backhausz, B. Gerencs\'er and V. Harangi,
+\href{https://doi.org/10.4171/GGD/492}{\emph{Entropy inequalities for factors of IID}},
+Groups Geom. Dyn. \textbf{13} (2019), 389--414.
+\bibitem{bsvfact} \'A. Backhausz, B. Szegedy and B. Vir\'ag,
+\emph{Ramanujan graphings and correlation decay in local algorithms},
+\href{https://arxiv.org/abs/1305.6784}{arXiv:1305.6784}.
+\bibitem{bvfact} \'A. Backhausz and B. Vir\'ag,
+\emph{Spectral measures of factor of i.i.d. processes on vertex-transitive graphs},
+\href{https://arxiv.org/abs/1505.07412}{arXiv:1505.07412}.
+\bibitem{bpr} S. Basu, R. Pollack and M.-F. Roy,
+\emph{Algorithms in Real Algebraic Geometry}, 2nd ed., Springer, 2006.
+\bibitem{bsv} E. Berchio, F. Santagati and M. Vallarino,
+\emph{Poincar\'e and Hardy inequalities on homogeneous trees},
+\href{https://arxiv.org/abs/2001.05932}{arXiv:2001.05932}.
+\bibitem{csiszar} I. Csisz\'ar,
+\href{https://doi.org/10.1214/aop/1176996454}{\emph{$I$-divergence geometry of probability distributions and minimization problems}},
+Ann. Probab. \textbf{3} (1975), 146--158.
+\bibitem{draft} Entropy and Geometry Project,
+\emph{The dimension of approximate dynamical representations},
+version 2, unpublished project manuscript, Sections 12--16.
+\bibitem{kpp} M. Keller, Y. Pinchover and F. Pogorzelski,
+\emph{Optimal Hardy inequalities for Schr\"odinger operators on graphs},
+\href{https://arxiv.org/abs/1612.04051}{arXiv:1612.04051}.
+\bibitem{kesten} H. Kesten, \emph{Symmetric random walks on groups},
+Trans. Amer. Math. Soc. \textbf{92} (1959), 336--354.
+\bibitem{lecam} L. Le Cam,
+\href{https://doi.org/10.2140/pjm.1960.10.1181}{\emph{An approximation theorem for the Poisson binomial distribution}},
+Pacific J. Math. \textbf{10} (1960), 1181--1197.
+\bibitem{odonnell} R. O'Donnell,
+\href{https://doi.org/10.1017/CBO9781139814782}{\emph{Analysis of Boolean Functions}},
+Cambridge University Press, 2014.
+\bibitem{pruss} A. R. Pruss, \emph{Discrete convolution-rearrangement
+inequalities and the Faber--Krahn inequality on regular trees},
+Duke Math. J. \textbf{91} (1998), 463--514.
+\bibitem{pruss01} A. R. Pruss, \emph{Discrete harmonic measure, Green's
+functions and symmetrization: a unified probabilistic approach},
+Ann. Univ. Mariae Curie-Sk\l odowska Sect. A \textbf{55} (2001), 139--174.
+\bibitem{stein} S. Steinerberger, \emph{Discrete rearrangements and
+the P\'olya--Szeg\H{o} inequality on graphs},
+\href{https://arxiv.org/abs/2209.06765}{arXiv:2209.06765}.
+\bibitem{seward} B. Seward,
+\emph{The Koopman representation and positive Rokhlin entropy},
+\href{https://arxiv.org/abs/1804.05270}{arXiv:1804.05270}.
+\bibitem{watanabe} S. Watanabe,
+\href{https://doi.org/10.1147/rd.41.0066}{\emph{Information theoretical analysis of multivariate correlation}},
+IBM J. Res. Develop. \textbf{4} (1960), 66--82.
+\end{thebibliography}
+\end{document}

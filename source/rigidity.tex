@@ -1,0 +1,153 @@
+\section{Rigidity at every finite rank}\label{sec:rigidity}
+At the exact threshold the dual problem fixes an infinite
+sequence of probabilities, even though it permits arbitrary
+dependence. For $s=K/Q$ write
+\[
+ X_s(v)=\mathcal E_K(v)/(q(1-s)^2)-V,\quad
+ W^P_i=-\mathbb E_\pi\chi_{P^{-1}i}(z),\quad
+ L_P(v)=\sum_i W^P_i v_i^2 .
+\]
+The orbit tree has edges from $i$ to $ig$ for $g\in S$ and
+marks $P$. Every finite nonempty $P$ occurs.
+A certificate means $L_P\le X_s$ for every $P$.
+
+\begin{theorem}\label{rigidity}
+For $q\ge13$ and $s=s_c$, every certificate satisfies
+\[
+ \sup_{X_s(v)=1} L_{\{e\}}(v)=1.
+\]
+All certificates have the same one-site probabilities
+$\Pr(z_i=-1)=p_{|i|}$. Their sequence has infinite support.
+In particular the two entropy costs coincide for each exact
+certificate. Moreover, if two laws certify a normalized
+parameter $s'\ge s_c$ sufficiently close to $s_c$, then
+\begin{equation}\label{stability}
+ \sum_{i\in G}(K_c/q)^{2|i|}
+ |\pi(z_i=-1)-\pi'(z_i=-1)|^2\le C_q(s'-s_c).
+\end{equation}
+Here and below $C_q$ denotes a constant depending only on $q$.
+\end{theorem}
+\begin{proof}
+A uniform improvement $L_P\le(1-\epsilon)X_s$ would give a
+certificate below $s$. Indeed orient away from an end. Then
+$q(1-s)^2 X_s$ is the sum of the nonnegative edge terms $P$
+in \eqref{edgecut}. The subtracted term $h(a,b)$ there is
+nondecreasing in $s$, and $P(a,b)\ge s(1-s)(a-Qb)^2$.
+Thus for $1/Q\le r<s$,
+\begin{equation}\label{twoexcess}
+ X_s\le\frac{(1-r)^2}{(1-s)^2}
+ \left(1+\frac{s-r}{r(1-r)}\right)X_r .
+\end{equation}
+The factor tends to one as $r\uparrow s$, and $s>1/Q$.
+
+\paragraph{Forcing the singleton.}
+Take the average law of the two certificates, and put $s=s_c$.
+By \eqref{twoexcess}, for both laws and their average we have
+$L_P\le(1+\eta)X_s$, where $\eta=O_q(s'-s)$ can be taken
+positive, or arbitrarily small and positive if $s'=s$.
+Normalize $X_s(v)=1$. By Lemma~\ref{forest} at $u=s$, each
+$v_i^2\le7/3$ and for $m=|P|\ge2$,
+\[
+ S_P\le\frac{1-s}s\left(1+\frac{m-2}{qs+1}\right)
+ \le\Gamma_m:=2.297+0.47(m-2)
+\]
+since $s>0.3034$ by Theorem~\ref{flux}.
+Multiply all signs outside $e$ by independent signs of mean
+$t\in(0,1)$ and also by a common independent sign of mean
+$b=1-0.13(1-t)$. The multipliers on unmarked and marked
+expectations are respectively $t^m,bt^{m-1}$ for even $m$,
+and $bt^m,t^{m-1}$ for odd $m$. For $m\ge2$ the modified
+$L_P$ is therefore at most
+\[
+\eta+
+ t^{m-1}
+ \begin{cases}
+ 1+(0.87\Gamma_m-1)(1-t)&m\ {\rm even},\\
+ 1+1.13(\Gamma_m-1)(1-t)&m\ {\rm odd}.
+ \end{cases}
+\]
+Here we used $1-bt\le1.13(1-t)$. The coefficient
+of $1-t$ in each line is at most $0.999(m-1)$, by checking
+$m=2,3$ and the slopes. Put $x=(m-1)(1-t)$.
+Since $t^{1-m}\ge1+x$ and $(1+0.999x)/(1+x)\le1-(1-t)/2000$,
+the choice $t=1-4000\eta$ gives a bound of $1-\eta$
+uniformly for $m\ge2$ when $0<\eta<1/12000$.
+
+The modified singleton supremum must therefore be at least one.
+Choose a normalized vector with
+$bt L_{\{e\}}+(1-bt)v_e^2\ge1-\eta$ for the average law.
+Using $4000\eta\le1-bt\le4520\eta$, $v_e^2\le7/3$ and
+$L_{\{e\}}\le1+\eta$ gives $v_e^2\ge0.99$ and
+$1+\eta-L_{\{e\}}\le11000\eta$. In particular the exact
+singleton supremum is one, by taking the two laws equal
+and letting $\eta\downarrow0$.
+
+\paragraph{Local variation.}
+Each individual slack $(1+\eta)X_s-L_{\{e\}}$ lies between
+zero and $22000\eta$. Write $K=K_c$, $p_i^\pi=\pi(z_i=-1)$.
+Changing $v_i$ by $u$ increases this slack by at most
+$2g_i^\pi u+C_q u^2$, where
+\[
+ g_i^\pi=\frac{1+\eta}{(Q-K)^2}
+ \sum_{j\sim i}\big[(v_i-Kv_j)_+-K(v_j-Kv_i)_+\big]
+ -(2p_i^\pi+\eta)v_i .
+\]
+Indeed $(a+x)_+^2\le a_+^2+2a_+x+x^2$.
+Even a negative new amplitude gives nonnegative slack when the
+edge formula is used, since replacing it by its absolute value
+cannot increase energy against nonnegative neighbors.
+Vary any finite set of vertices at even depth simultaneously.
+No edge joins two of them, so the bounds add. Minimize each
+quadratic and repeat at odd depths. Thus
+$\|g^\pi\|_2\le C_q\sqrt\eta$ and by subtraction
+$\|(p^\pi-p^{\pi'})v\|_2\le C_q\sqrt\eta$.
+
+\paragraph{Comparison with a radial function.}
+Write $b_i=v_e(K/q)^{|i|}$ and $w=(b-v)_+$. Then $w_e=0$
+and $0\le w\le b\in\ell_2$. On each outward edge $i\to j$
+put $A=b_i-Kb_j=(1-s^2)b_i$ and $\Delta=w_i-Kw_j$. We have
+\[
+ (v_i-Kv_j)_+\Delta+(v_j-Kv_i)_+(w_j-Kw_i)
+ \le A\Delta-(1-s^2)\Delta^2 .
+\]
+Indeed for $\Delta>0$ one has $v_i=b_i-w_i$, so
+$v_i-Kv_j\le A-\Delta$ and $(A-\Delta)_+\le A-(1-s^2)\Delta$
+since $\Delta\le b_i$. For $\Delta<0$ one has
+$v_j=b_j-w_j$ and $v_i-Kv_j\ge A-\Delta$.
+The reverse term is nonpositive since $w_j>Kw_i$ implies
+$v_j=b_j-w_j\le K(b_i-w_i)\le Kv_i$.
+On summing, the linear terms cancel by $qb_j=Kb_i$.
+The parent and child lists of $w$ have norms $Q\|w\|_2$
+and $\|w\|_2$, so $\sum\Delta^2\ge(Q-K)^2\|w\|_2^2$.
+All products are summable by Cauchy--Schwarz. Consequently
+\[
+ (1-s^2)\|w\|_2^2\le-\langle g^\pi,w\rangle
+ \le C_q\sqrt\eta\|w\|_2 .
+\]
+Since $b\le v+w$ and $|p_i^\pi-p_i^{\pi'}|\le1$, this proves
+\eqref{stability} and uniqueness in the limit.
+
+\paragraph{Symmetry.}
+To see radiality, average the sign law by a uniform rooted
+automorphism $\sigma$ of the sign tree (edges from $g$ to $ag$,
+$a\in S$). For fixed $i$ the map
+$\psi(x)=\sigma(xi)\sigma(i)^{-1}$ is again uniform among
+rooted automorphisms. Indeed $\sigma(i)$ is uniform on its
+sphere, and conditional on $\sigma(i)=h$, right translations
+carry the uniform isomorphism with those two prescribed images
+to the uniform rooted one taking $i^{-1}$ to $h^{-1}$.
+These uniform laws are obtained by independent uniform bijections
+of child sets, fixing the path between prescribed vertices.
+As $\sigma(Ai)=\psi(A)\psi(i^{-1})^{-1}$, the averaged inequality
+is the average of the original ones for $\psi(A)$ with vertices
+relabeled by $i\mapsto\psi(i^{-1})^{-1}$, an automorphism of
+the orbit tree. Thus the averaged law is also a certificate.
+Uniqueness gives the claimed radiality.
+
+Finally if only finitely many sites could be negative, add a
+mark $h$ so far from $e$ that their two translates of this
+finite set are disjoint. The signed demands for $\{e,h\}$
+dominate those for $\{e\}$ everywhere and improve by two at
+$h$. Along the preceding singleton sequence $v_h$ has positive
+lower limit, a contradiction.
+\end{proof}

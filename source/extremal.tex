@@ -1,0 +1,77 @@
+\section{An extremal problem for the marked energy}
+\label{sec:extremal}
+We sharpen Lemma~\ref{forest} to resolve the first correction more
+closely. Write $1\le K<\sqrt q$, $y=K/\sqrt q$, $y<u<1$ and
+$\alpha=1-y^2/u$. Let $C_m$ be the best coefficient valid for
+every placement of $m$ marks in
+\[
+ \mathcal E_K(v)-q\alpha(1-u)V\ge C_m S_P .
+\]
+The ordering and rearrangement step follow from the convolution
+inequality of Pruss \cite{pruss}, as stated in \cite[Example 2.2
+and Section 2.2]{pruss01}. Indeed apply the distance-at-most-one
+kernel to nested level sets and subtract the invariant diagonal.
+Positive strictly decreasing kernels approximate this kernel on
+finite sets. For gradient energies see \cite[Section 2.5]{stein}.
+We give the short counting proof and then compute the marked
+remainder by eliminating the exterior branches.
+
+\begin{theorem}\label{extreme}
+The worst placement is an initial segment $B$ of breadth-first
+order, listing children consecutively in parent order. Write
+$F(a,b)=(a-Kb)_+^2+(b-Ka)_+^2$. Then $C_m$ is the minimum over
+nonnegative vectors on $B$ of squared norm one of
+\[
+ \sum_{\{i,j\}\in E(B)} F(v_i,v_j)+
+ \alpha\sum_{i\in B}(qu+1-\deg_B i)v_i^2 .
+\]
+For $m\ge2$, put $k=m-1$ and let $\lambda\ge0$ solve
+\begin{equation}\label{rootloss}
+ \lambda+k\lambda/(K^2+\lambda)=\alpha(k-1).
+\end{equation}
+Then $C_m\ge\alpha qu-\lambda$, with equality for $m\le q+2$.
+\end{theorem}
+
+\begin{proof}
+For nested nonempty sets $A\subseteq B'$ with cardinalities
+$a,b$, the directed edge count from $A$ into $B'$ is at most
+$\min(Da,a+b-2)$. Indeed it is bounded by the sum of internal
+edge counts of the two induced forests. Initial segments attain
+both bounds in their respective ranges. The first $a$ vertices
+and their children fill the first $qa+2$ positions, and all
+subsequent vertices have parents outside the first $a$.
+
+The interaction $H(x,z)=x^2+z^2-F(x,z)$ vanishes on both axes.
+Its mixed derivative almost everywhere is
+$2K(\mathbf1_{x>Kz}+\mathbf1_{z>Kx})$, and integrating over
+$[0,x]\times[0,z]$ recovers $H$ by piecewise differentiation.
+Summing over edges and integrating the directed counts between
+nested superlevel sets shows that decreasing rearrangement
+maximizes the interaction. Thus it minimizes energy and places
+at least as much mass on the first $m$ vertices as on the chosen
+marks. The numerator in the quotient is nonnegative by
+Lemma~\ref{forest}. Finite truncation and norm continuity suffice
+for infinite support.
+
+Each outgoing branch from $i\in B$ contributes at least
+$\alpha v_i^2$ after subtracting the baseline on its exterior
+vertices, by the parent-child inequality of Lemma~\ref{forest}.
+On all such branches the ratio $K/(qu)$ attains equality and gives
+a square summable extension. This proves the finite formula,
+including the reverse inequality for arbitrary core values.
+
+Root $B$ at its first vertex, of largest amplitude by rearrangement.
+The deficit from $\alpha qu S_B$ is
+\[
+ \sum_{i\to j}\big(\alpha v_i^2-F(v_i,v_j)\big)-\alpha v_{\rm root}^2 .
+\]
+For each edge, minimization in $b\ge0$ gives
+$F(a,b)+\lambda b^2\ge a^2\lambda/(K^2+\lambda)$,
+with equality at $b=Ka/(K^2+\lambda)$. The coefficient
+$\alpha-\lambda/(K^2+\lambda)=(\lambda+\alpha)/k$ is positive.
+Bounding every parent by the root now bounds the deficit by
+$\lambda S_B$. When $k\le D$ the segment is a star, so every
+parent is the root and the prescribed child values give equality.
+\end{proof}
+
+\input{flux}

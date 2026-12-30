@@ -1,0 +1,109 @@
+﻿\section{Keeping the unmarked contribution}
+Fix $K=1$, $c=D-2\sqrt q$, $t=3/4$. Give $z_e$ the value $-1$
+and all other signs independent laws with mean $t$. In the orbit
+of a set of cardinality $m$, mark the vertices whose sets contain
+$e$. There are exactly $m$ marks, since $Ag$ contains $e$ exactly
+when $g^{-1}\in A$. Write $P$ for their set. At vertex $i$,
+\[
+ 2\Pr(\chi_i(z)=-1)=1-t^m+(1+t)t^{m-1}\mathbf1_P(i).
+\]
+Keeping the term $-t^m$ on unmarked vertices provides a positive
+spectral margin. Define
+\[
+ z_m=D-c(1-t^m),\qquad a_m=c(1+t)t^{m-1}.
+\]
+Let $A$ now denote adjacency on this orbit. It suffices to prove
+\begin{equation}\label{form}
+ \langle v,(z_m I-A)v\rangle\ge a_m\sum_{i\in P}v_i^2 .
+\end{equation}
+Indeed $D\J_1$ is the sum of the tree energies
+$\langle v,(DI-A)v\rangle$ over the orbits. Hence \eqref{form}
+implies $D\J_1\ge 2c\,\mathbb E C_z\ge c/2$.
+
+\begin{lemma}
+A sufficient condition for \eqref{form} is a number $0<r<1$ with
+\begin{equation}\label{test}
+ qr+r^{-1}\le z_m,\qquad
+ a_m(1+(m-1)r)<r^{-1}-r .
+\end{equation}
+If both comparisons are strict, \eqref{form} is strict for nonzero $v$.
+\end{lemma}
+\begin{proof}
+Let $h(i)=\sum_{j\in P}r^{d(i,j)}$. Each summand has adjacency
+ratio $qr+r^{-1}$ away from its center and $Dr$ at the center.
+Thus $(z_m I-A)h\ge(r^{-1}-r)\mathbf1_P$ and $h\le1+(m-1)r$
+on $P$. For finite support expand
+\[
+ \langle v,(z_m I-A)v\rangle
+ =\sum_i\frac{((z_m I-A)h)_i}{h_i}v_i^2+
+ \sum_{\{i,j\}\ {\rm edge}}h_i h_j
+ \left(\frac{v_i}{h_i}-\frac{v_j}{h_j}\right)^2 .
+\]
+The first term dominates the desired bound, with an additional
+$(z_m-qr-r^{-1})\|v\|^2$ available. Pass by density using bounded
+adjacency. No summability of $h$ is needed.
+\end{proof}
+
+\subsection{A finite rational certificate}
+For $m=1,\ldots,9$ the table gives $10^5r$. To check both strict
+inequalities replace $\sqrt q$ in $c$ by $\ell/10^5$ using the
+second column. This increases $c$ weakly and makes both tests harder.
+\begin{center}\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{rr|rrrrrrrrr}
+\toprule
+$q$&$\ell$&1&2&3&4&5&6&7&8&9\\
+\midrule
+3&173205&35827&38155&40307&42278&44068&45684&47134&48429&49581\\
+5&223606&22177&24289&26307&28208&29978&31611&33102&34456&35675\\
+7&264575&16149&18003&19813&21553&23201&24744&26171&27480&28670\\
+9&300000&12733&14376&16009&17601&19130&20576&21928&23179&24324\\
+11&331662&10526&12003&13489&14957&16381&17740&19022&20215&21315\\
+\bottomrule
+\end{tabular}
+\end{center}
+Explicitly, with $N=10^5$, $n=Nr$ and $C=DN-2\ell$, the two
+positive integers to check are
+\begin{align*}
+ &n[DN4^m-C(4^m-3^m)]-4^m(qn^2+N^2),\\
+ &4^mN(N^2-n^2)-7C3^{m-1}n[N+(m-1)n].
+\end{align*}
+For $m\ge10$ take $r=1/\sqrt q$. Then $qr+r^{-1}=2\sqrt q<z_m$.
+The ratio of the left to right sides in the second test is
+\[
+ (1+t)t^{m-1}\frac{\sqrt q-1}{\sqrt q+1}(\sqrt q+m-1).
+\]
+It increases in $q$ and decreases in $m$ here by successive ratios.
+At $m=10$ even replacing $\sqrt{11}$ by $10/3$ gives a value
+less than one. This proves \eqref{form} in all five ranks, with
+strictness for every nonzero orbit vector. Thus at $K=1$ equality
+of the infimum with the comparison value holds without attainment
+in the mass problem.
+
+\section{The higher ranks}
+Suppose $q\ge13$. Put $K_*=\sqrt q(q-1)/(3q+1)$, which exceeds
+one since $\sqrt q>3+4/(q-1)$. At $K=K_*$ let $r=K/q$,
+$x=qr^2<1/9$ and $a=1/[4(1+Dr^2)]$. We use a special case of the
+mixture in \cite{draft}. Give each singleton $\{g\}$ mass
+$a r^{2|g|}$. For each positive generator $s$ give $\{g,sg\}$
+mass $a r^{2+2\min(|g|,|sg|)}$. All other masses vanish.
+These pair orbits are disjoint since the quotient of the two
+entries determines $s$ up to inversion. In each such tree the two
+indices $e,s^{-1}$ form a central edge. The exponent beyond the
+initial two is twice the distance to that edge.
+
+For each $t\in S$, exactly one of the characters indexed by
+$\{t\}$ and $\{e,t\}$ contributes to a cut. Counting $\{e\}$ as
+well gives at least $a(1+Dr^2)=1/4$. There are $D$ central
+endpoints and $D$ singletons at depth one. Each subsequent layer
+grows by $q$, so the total mass is $a(1+2Dr^2/(1-x))<1$.
+Central edges cost zero. Each outward edge costs its parent mass
+times $(1-Kr)^2$ in one direction and zero in the other. Hence
+\[
+ \J_K=a(1-x)^2\left(1+\frac{2x}{1-x}\right)
+ =\frac{1-x}{4}\frac{1+x}{1+Dr^2}
+ <\frac{1-x}{4}=T(K_*)^2 .
+\]
+The last equality follows by inserting $K_*$. Thus the ratio is
+strictly below one even at $K_*$.
+

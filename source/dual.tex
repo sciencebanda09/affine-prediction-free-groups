@@ -1,0 +1,44 @@
+\section{An exact dual criterion}
+There is a way to state precisely what must be optimized beyond
+the preceding tests. Write $\mathcal Z=\{z:z_e=-1\}$. No
+invariance or independence is imposed on laws on $\mathcal Z$.
+
+\begin{theorem}\label{dual}
+For $1\le K<\sqrt q$,
+\[
+ E(K)^2=\max\{c\ge0:\ \exists\pi\in\mathcal P(\mathcal Z),\
+ \mathcal J_K(p)\ge4c\int C_z(p)\,d\pi(z)
+ \text{ for every finite }p\ge0\}.
+\]
+Here finite means finitely supported. It suffices to test vectors supported on single orbits. In
+particular, the existence of an unrestricted sign certificate at
+$c=T(K)^2$ is necessary and sufficient for equality.
+\end{theorem}
+\begin{proof}
+Each such certificate gives a lower bound by the cut constraints
+and finite truncation. Conversely put $c=E(K)^2$. For every
+finite nonnegative $p$ we have
+$\mathcal J_K(p)\ge4c\min_z C_z(p)$. Indeed if the minimum is
+positive, rescale it to $1/4$. The resulting vector either has
+mass at most one or has energy greater than $2T(K)^2$ by
+\eqref{bulk}. A zero minimum is immediate.
+
+For finitely many test vectors $p_i$, consider the vectors
+$(\mathcal J_K(p_i)-4cC_z(p_i))_i$ as $z$ varies. There are only
+finitely many such vectors. If their convex hull misses the
+closed nonnegative orthant, strict separation gives nonnegative
+weights summing to one whose weighted sum of the coordinates is
+strictly negative for every $z$. The corresponding convex
+combination of the $p_i$ contradicts the preceding inequality by
+convexity of $\mathcal J_K$. Indeed $(\sqrt{x}-K\sqrt y)_+^2$
+is the supremum over $0<d\le1$ of $(1-d)(x-K^2y/d)$. Thus a finitely supported law works
+for each finite list. The space of probability laws on the
+compact metrizable sign space is weakly compact, and each test
+defines a closed set since its cut function is continuous.
+The finite intersection property gives a common law. Both
+sides add over orbits, proving the last reduction.
+\end{proof}
+
+In particular one may restrict tests to indices contained in
+successive finite balls. The best constants (capped at $T(K)^2$)
+then decrease to $E(K)^2$ by the same compactness argument.

@@ -1,0 +1,334 @@
+\section{Constructing the optimal tests}\label{sec:local}
+We prove attainability in Theorem~\ref{entropy} together with
+the following estimate.
+\begin{theorem}\label{local}
+For some absolute $C$ and all $q\ge13$,
+\[
+ \frac7{100q^2}<s_c-\left(\frac13-\frac{c_*}q\right)\le\frac C{q^2}.
+\]
+\end{theorem}
+Let $\xi\to0$ with $q\xi\to\infty$, fix $\beta$ as above,
+and put $a=a(\beta)-\xi$, $s=1/3-a/q$, $K=s\sqrt q$,
+$h=(1-s)^2$. We construct a certificate at $s$ for all large
+$q$. At $\beta=\theta$ this implies the upper bound in
+Theorem~\ref{local}: if $q^2(s_c-1/3+c_*/q)=L_q$ were unbounded,
+pass to $L_q\to\infty$ and take $\xi=\sqrt{L_q}/q$,
+which tends to zero by Theorem~\ref{main}. This gives a
+certificate strictly below $s_c$, a contradiction.
+The lower bound follows from Theorem~\ref{flux}.
+
+\subsection{The two-shell sign test}
+Put $r=1+\beta/9$, so
+\begin{equation}\label{balances}
+ r-1=\beta/9,\qquad \frac49(1-r/9-\beta/81)=a(\beta).
+\end{equation}
+Start with independent signs of mean $t=\exp(-2\xi/q)$ away from
+the identity, where the sign is fixed at $-1$. Multiply by two
+independent configurations, independent of the starting law.
+\begin{enumerate}
+\item With probabilities $1-\beta/9$ and $\beta/9$ select two or
+four distinct generators uniformly. Put independent fair signs
+there and $+1$ elsewhere.
+\item In each row independently draw $k\sim P_\lambda$ and
+select $k$ sites uniformly with replacement. Flip at every
+draw, starting from all positive signs.
+\end{enumerate}
+Replacing $P_\lambda$ by $\mathrm{Pois}(\beta)$ gives independent
+Poisson counts of mean $\beta/q$ at all second-shell sites,
+hence an iid sign law there. The log-sum inequality applied to
+the common randomization, including the initial noise, gives
+$\mathcal H_q\le I(\beta)$. This will establish attainability
+since $\mathcal T_q\le\mathcal H_q$.
+
+For a row fraction $z$ let
+$\Psi(z)=\mathbb E_{P_\lambda}(1-2z)^k$. This function has
+endpoints $1,1-2\theta$, initial slope $-2\beta$ and satisfies
+$\Psi''=4\lambda^2\Psi$ by the Poisson series. It is positive
+on $[0,1]$ since $\Psi(z)\ge 1-2\beta z$ by the union bound.
+Thus by convexity
+\begin{equation}\label{chord}
+ 1-2\beta z\le\Psi(z)\le1-2\theta z .
+\end{equation}
+For a vertex $i$ of an orbit write $I_i=\mathbf1_P(i)$,
+$n_i=\sum_{j\sim i}I_j$ and $N_i=\sum_{j\sim i}(n_j-I_i)$.
+These last two numbers count marks at distances one and two
+(Figure~\ref{fig:shells}).
+Indeed an index containing $wg$ reaches a mark by right
+translation first by $g^{-1}$ and then by $w^{-1}$. Thus each
+row corresponds to one branch. The multiplier of the expected
+character is exactly
+\[
+ R_i=P_q(n_i)\prod_{j\sim i}\Psi((n_j-I_i)/q),
+ \qquad
+ P_q(n)=(1-\beta/9)\frac{\binom{D-n}2}{\binom D2}
+       +\frac\beta9\frac{\binom{D-n}4}{\binom D4}.
+\]
+In particular $0\le R_i\le1$. As before, it suffices to prove
+$\mathcal E_K(v)\ge\sum_i W_iv_i^2$ on every orbit, where
+\[
+ W_i=qh[1-(1-2I_i)t^{m-I_i}R_i].
+\]
+Suppose there are violating orbits along a sequence of ranks.
+We pass to subsequences according to the sizes of $m/q$ and
+$m/q^2$.
+We use the following allocation on directed edges. For $l\ge0$
+put $g(l)=l/(K^2+l)$. The cost from $i$ to $j$ is at least
+$g(l)v_i^2-lv_j^2$ by minimization in $v_j$. We may discard
+unused edges. All allocations below are bounded at each fixed
+$q,m$, so the sums converge absolutely.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.94\linewidth]{shells.pdf}
+\caption{Left, the highlighted row consists of all reduced words
+ending in $g$ at distance two (degree four). Right, schematic
+character stars (degree six). Each neighbor contains $e$. The
+centers have opposite characters whenever the identity sign is
+negative. Only the central edges are drawn.}
+\label{fig:shells}
+\end{figure}
+
+\subsection{Sparse sets of marks}
+Suppose $m=o(q)$. We give details of the error terms because
+losses of order $m^2/q$ could exceed the available margin.
+In this subsection write $c=8/9$, $b=\beta\le1/8$ and
+$B=(1+\xi m)/q$. Thus $Bm=o(\xi m)$.
+Define $u>s$ by $(u-s)^2/u=h t^m$, and set
+$\alpha=1-s^2/u$, $l=q(u-s^2)$. Then $g(l)=\alpha$,
+$q\alpha-l=qh(1-t^m)$, and $\alpha,l/q=c+O(B)$.
+Before accounting for other marks, the surplus at a mark is
+\begin{equation}\label{sparsebase}
+ \frac{D\alpha-qh(1+t^{m-1})}{c}
+ =1-\frac{9a}4+\xi(7m/8-1)+O(qB^2).
+\end{equation}
+Indeed $u=1-\xi m/q+O(B^2)$ by the defining equation, and
+$t^{m-1}=1-2\xi(m-1)/q+O(B^2)$.
+Here $qB^2=o(\xi m)$.
+
+Let $C$ be the subtree spanned by the marks. For $i\in C$
+write $d_i$ for its degree in $C$. Each incident core direction
+contains a mark, so $d_i\le m$. Orient the exterior branches
+away from $C$. In one leaving $i$, the first two vertices have
+extra demands over $qh(1-t^m)$ satisfying
+\[
+ \Delta_1\le c(rI_i+b n_i)+O(B(1+n_i)),\qquad
+ \Delta_2=cb I_i+O(B).
+\]
+In fact the first sees multiplier $(1-2r I_i/D)\Psi(n_i/q)$
+and the second $\Psi(I_i/q)$. Use allocations $l$ entering
+depths at least three, $l_2=l-\Delta_2$ at depth two and
+$l_1=l-\Delta_1-q(\alpha-g(l_2))$ at depth one. These are
+positive and pay the exterior exactly. At a mark $i$ put $d=n_i$.
+Even counting $D-d$ branches, the loss is bounded by
+\begin{equation}\label{extloss}
+ (D-d)(\alpha-g(l_1))\le c(r/9+b/81+bd/9)+O(Bm).
+\end{equation}
+Indeed, for $v=l-l_1\le c(r+b/9+bd)+O(B(1+d))$ the left side
+is $(s^2/u^2)v(D-d)/(q-v/u)$.
+Since $v/u\le O(1)+d/2$, the last ratio is at most $1+O(1/q)$.
+
+\paragraph{Sharing at unmarked vertices.}
+For a mark $i$, split $N_i=p_i+e_i+f_i$ according as the
+intermediate vertex $j$ is unmarked with $n_j=2$, unmarked with
+$n_j\ge3$, or marked. In the first case join the two marks by
+an auxiliary edge. These edges form a forest, with degree $p_i$
+at $i$. In particular $\sum_{k\sim_{\rm aux} i} p_k\le 2m$.
+
+Ignore edges between unmarked core vertices. After paying its
+own demand from exterior edges, an unmarked core vertex $j$
+has at least
+\[
+ l-C_1(d_j+N_j)
+\]
+available, for an absolute $C_1$. Indeed its missing branches
+cost $O(d_j)$, its exterior losses sum to $O(1+n_j)$, and its
+additional demand is $O(n_j+N_j)$ by the union bound.
+If $n_j>0$ divide this budget equally among the adjacent marks,
+using allocations from them towards $j$. For $n_j=2$ perturb
+the share for $i$ by $H(p_i-p_k)$ where $k$ is the other mark
+and $H>0$ is a fixed constant to be chosen. Shares remain
+positive since $m=o(q)$.
+
+Relative to $\alpha$, we claim that the total loss at $i$
+from all unmarked neighbors, divided by $c$, is at most
+\begin{equation}\label{share}
+ r/9+b/81+bd/9+\theta p_i+e_i/11
+ -H p_i^2/(4q)+O(d p_i/q)+o(e_i)+O_H(Bm).
+\end{equation}
+The constant in $O(d p_i/q)$ is independent of $H$.
+Here are the estimates. For $j$ in the core adjacent to $i$,
+$N_j$ includes the $d$ other marks reached through $i$.
+The sum of $d_j+N_j-d$ over these $j$ is $O(m)$ since
+their outward branches are disjoint and each core direction
+contains a mark. When $n_j=1$, use the actual remaining budget
+instead of the equal split lower bound. It is at least
+$l_1-O(d_j+N_j-d)$, with $l_1$ as for an exterior neighbor of
+$i$. The row through $i$ is identical, other rows change demand
+by $O(N_j-d)$, and the missing branches and exterior losses
+cost $O(d_j)$. Thus these neighbors can be included in
+\eqref{extloss} at extra cost $O(m/q)$ since $g'=O(1/q)$ here.
+
+For $n=n_j\ge2$, start with
+\[
+ \alpha-g(l/n)=\alpha(n-1)K^2/(l+nK^2).
+\]
+This is at most $c(n-1)(1/10+O(B))$ for $n=2$ and
+$c(n-1)(1/11+O(B))$ for $n\ge3$. The budget reductions
+cost $O((m+d(p_i+e_i))/q)$ in total since $g'\le 1/K^2$.
+For the perturbed shares $qg'\to9/25$ uniformly near $l/2$,
+so after division by $c$ the gain is at least
+$H p_i^2/(4q)-O_H(m/q)$, by the auxiliary degree bound.
+This proves \eqref{share}.
+
+\paragraph{Adjacent marks.}
+On each direction from a mark $i$ to a marked neighbor use
+allocation $(2c/25)(d-1)$. Both directions are available.
+After division by $c$, the receipt at $i$ is at least
+$0.70d^2/q-O(m/q)$ since $qg'(v)\to9$ uniformly for
+$v=O(m)$. The incoming charges total $2f_i/25$ in these units.
+The decrease in demand at $i$, again in units of $c$, satisfies
+\begin{equation}\label{demandgain}
+ qh t^{m-1}(1-R_i)/c\ge
+ rd+\theta N_i-0.54d^2/q
+ -O((d p_i+p_i^2)/q)-o(e_i+f_i)-O(Bm).
+\end{equation}
+Indeed the expected number of selected pairs in the first shell
+is $1+5b/9\le77/72$. Bonferroni gives a loss of at most
+$(77/72)d(d-1)/(Dq)$ from the linear estimate for $1-P_q(d)$.
+Using the upper chord in \eqref{chord}, the row product costs at most $(2\theta N_i/q)^2/2$ beyond first
+order, and the cross term is $O(dN_i/q)$. This gives
+\eqref{demandgain} since $77/144<0.54$ and $m=o(q)$.
+
+Combine \eqref{sparsebase}--\eqref{demandgain}, subtracting
+$d\alpha/c=d+O(Bm)$ for the marked neighbors.
+The linear terms in $d,p_i$ cancel by \eqref{balances}.
+The coefficients left on $e_i,f_i$ are $\theta-1/11$ and $\theta-2/25$,
+both positive. The gain $0.16d^2/q$ absorbs $O(d p_i/q)$
+at the cost of a fixed multiple of $p_i^2/q$ by Young's
+inequality. Choose $H$ large enough to pay that multiple and
+the other $p_i^2/q$ term. The surplus is therefore at least
+\[
+ 1-9a/4-r/9-b/81+\xi(7m/8-1)+o(\xi m)
+ =\xi(5/4+7m/8)+o(\xi m)>0 .
+\]
+All estimates are uniform over the vertices of the core.
+
+\subsection{Intermediate sets of marks}
+Suppose $m/q$ stays bounded below by a positive constant
+and $m=o(q^2)$. Put
+\[
+ T=\max(t^m,1/2),\qquad \delta=1-T.
+\]
+We may replace $t^{m-I_i}$ in $W_i$ by $Tt^{-I_i}$.
+Indeed the original demands interpolate between the new ones
+and the constant $qh$, covered by \eqref{bulk}. Crucially
+\[
+ q^{-1}+m/q^2=o(\delta),
+\]
+since $\delta$ is comparable to $\min(1,\xi m/q)$ and $q\xi\to\infty$.
+Define
+\[
+ (U-1/3)^2/U=4T/9,\quad U>1/3,\quad
+ A=1-1/(9U),\quad G(l)=l/(1/9+l).
+\]
+For $0\le z\le1$ set
+\[
+ V_0(z)=U-1/9-8\beta Tz/9,\qquad
+ V_1(z)=U-1/9-8T/9+4Tz/45 .
+\]
+Both are nonnegative. Indeed with $w=1/U-1\in[0,2]$ the
+minimum of $V_1$ is $(7w-2w^2)/(9(1+w))$.
+Put $P(z)=(1-z)^2(1-\beta/9+(\beta/9)(1-z)^2)$.
+The following interpolation gives a quantitative margin
+without a density-dependent small constant:
+\begin{equation}\label{margin2}
+ (1-z)G(V_0(z))+zG(V_1(z))
+ \ge\frac49(1+TP(z))+\frac29(1-T).
+\end{equation}
+Put $x=(3-1/U)/2$, so $0\le x\le1$, $T=x^2/(3-2x)$.
+Both responses have form
+\[
+ g_a(x)=1-\frac{3-2x}{9(1-ax^2)},\qquad
+ a=A_0=8\beta z/9\ \text{or}\ A_1=8/9-4z/45 .
+\]
+For $0\le a<1$ one has
+$g_a(x)\ge(1-T)2/3+Tg_a(1)$. In fact multiplying the
+difference by $9(3-2x)(1-ax^2)(1-a)$ gives $x(1-x)$ times
+\[
+ 6(1-a)(1-x)^2+
+ 2x(1-x)\left[\tfrac12+(1-a)+\tfrac92(1-a)^2\right]
+ +x^2\left[\tfrac23+12(a-2/3)^2\right].
+\]
+It remains to check \eqref{margin2} at $x=1$. Multiplying
+that difference by $9(1-A_0)(1-A_1)$ gives
+\[
+ \frac{4z^2(1-z)}{3645}
+ \big[324-\beta(135+351z-36z^2)
+ -\beta^2(80-56z-56z^2+32z^3)\big].
+\]
+The bracket exceeds $260$ since $\beta\le1/8$.
+
+Root the tree anywhere. Let $d_i$ count marked children,
+$z_i=\min(d_i/q,1)$ and
+$h_i=(d_i+\sum_{j\ {\rm child\ of}\ i}d_j)/q$.
+At a nonroot $i$ with parent $p$ assign the incoming edge
+\[
+ q\big(V_{I_i}(z_p)-\rho-C h_i\big)_+,\qquad
+ \rho=c_1\delta .
+\]
+We choose $c_1>0$ sufficiently small and $C$ sufficiently
+large, both absolute. Write $B_\rho(z)$ for the left side of
+\eqref{margin2} with each $V_j$ replaced by $(V_j-\rho)_+$.
+Normalized by $q$, the outgoing contribution at $i$ is at least
+\[
+ B_\rho(z_i)-O_C(1/q+m/q^2)=B_\rho(z_i)-o(\delta).
+\]
+Indeed $g(qx)=G(x)+O(1/q)$ uniformly for $x\ge0$,
+$G$ is Lipschitz there, and $\sum_{j\ {\rm child\ of}\ i}h_j
+\le2m/q$. The root's extra child costs at most $O(1/q)$
+in the comparison. Since $R_i\le P_q(n_i)=P(z_i)+O(1/q)$,
+\eqref{margin2} covers the root and every zero allocation by
+$B_\rho\ge B_0-9\rho$.
+
+Otherwise, all rows except that through $p$ have total loss
+$O(h_i)$, the parent row counts $d_p+O(1)$ marks and the
+first shell costs $O(h_i+1/q)$. Hence
+$R_i=\Psi(z_p)+O(h_i+1/q)$. By \eqref{chord},
+\[
+ B_0(0)=A,\qquad
+ A-V_{I_i}(z_p)\ge\tfrac49[1-(1-2I_i)T\Psi(z_p)].
+\]
+Since $U$ stays strictly above $1/3$,
+$G'(U-1/9)=1/(9U^2)$ stays below one by a fixed amount.
+Thus $B_\rho(z_i)\ge A-(1-c_2)\rho-O(h_i)$ for some
+$c_2>0$, by uniform Lipschitz continuity in $z$.
+Subtract the incoming charge. The gain $C h_i$ absorbs both
+$O(h_i)$ errors and $c_2\rho$ dominates $o(\delta)$, as required.
+
+\subsection{Large sets of marks}
+Suppose finally $m\ge c_3 q^2$ for a fixed $c_3>0$. We need a
+logarithmic estimate in place of the linear loss in
+Lemma~\ref{forest}. Let $X=\mathcal E_K(v)/(qh)-V$ and
+$N=\lceil\log_q m\rceil$. By the rearrangement in
+Theorem~\ref{extreme} it suffices to bound the mass on levels
+$0,\ldots,N$ after rearrangement. Write $w_j$ for the level
+norms and $w_{-1}=0$. With $Q=\sqrt q$, the outgoing energy
+on level $j$ is at least $(Qw_j-Kw_{j+1})_+^2$ by the
+reverse triangle inequality. For $a,b\ge0$,
+\[
+ (Qa-Kb)_+^2\ge(Q-K)(Qa^2-Kb^2+K(a-b)^2)
+\]
+by expansion when $Qa\ge Kb$, and otherwise the right side is
+nonpositive. Summing and using Cauchy--Schwarz gives
+\begin{equation}\label{logmass}
+ X\ge\frac{s}{1-s}\sum_{j\ge0}(w_j-w_{j-1})^2,\qquad
+ S_P\le\frac{(N+1)(N+2)}2\frac{1-s}s X ,
+\end{equation}
+where the first inequality uses the original excess as an upper
+bound for the rearranged excess.
+Unmarked demands are at most $qh$, and marked demands at most
+$qh(1+t^{m-1})$. Since $q\xi\to\infty$,
+$t^{m-1}(N+2)^2\to0$ uniformly here: write $m=q^2 x$ with
+$x\ge c_3$, so $N\le3+\max(0,\log x)$ and the exponential
+is at most $\exp(-q\xi x)$. This proves the desired estimate
+and completes Theorems~\ref{local} and~\ref{entropy}.

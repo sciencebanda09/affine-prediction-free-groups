@@ -1,0 +1,143 @@
+\section{Certified finite approximations}\label{sec:finite}
+The localization of the value adapts the random radius and
+two multipliers of \cite[Section 13]{draft}. For the threshold
+we instead cut off the excess energy relative to its own size.
+Put $Q=\sqrt q$ and $R(A)=\max_{g\in A}|g|$. Let $c_n(K)$
+be the dual value in Theorem~\ref{dual} using only indices with
+$R(A)\le n$, capped at $T(K)^2$. Edges leaving this set are
+counted with exterior amplitude zero. For $q\ge13$ let $K_n$
+be the smallest $K\in[1,Q/3]$ with $c_n(K)=T(K)^2$.
+
+\begin{theorem}\label{finite}
+For $n\ge1$ and $1\le K<Q$,
+\[
+ 0\le c_n(K)-E(K)^2\le\frac{\pi^2 KQ}{4D(n+1)^2}.
+\]
+For $q\ge13$ the numbers $K_n$ increase weakly to $K_c$ and
+\[
+ 0<\frac{K_c-K_n}{Q}
+ \le\frac1{n+2} .
+\]
+\end{theorem}
+
+\begin{proof}
+For finite amplitudes $v=\sqrt p$ write $H_K(v)^2=D\J_K(p)$ and
+$X_K=H_K^2/(Q-K)^2-V\ge0$. For $K<L<Q$, the sorted-edge
+comparison from the sensitivity argument gives
+\begin{equation}\label{growth}
+ X_L\ge\frac{Q-K}{Q-L}X_K .
+\end{equation}
+Indeed $H_L/(Q-L)-\sqrt V$ is at least $(Q-K)/(Q-L)$
+times the corresponding nonnegative difference at $K$, and
+the factors with a plus sign are nondecreasing. Thus the equality
+test for $c_n$ persists as $K$ increases: divide the dual
+inequality by $(Q-K)^2$. The feasible set for this test is
+closed by compactness of the finite sign simplex and contains
+$K_c$. The tests are nested with $n$, proving existence and
+monotonicity of $K_n$.
+
+Split $v$ into $v'=v\cos\theta$ and $v''=v\sin\theta$ pointwise,
+with $0\le\theta\le\pi/2$ depending on $R$, vanishing at zero
+and equal to $\pi/2$ for $R\ge n+1$. On an edge with larger
+amplitude $a$ and smaller amplitude $b$, the increase of the
+sum of energies is at most $Kab(\Delta\theta)^2$.
+If $a\ge Kb$, each split cost is at most the square of the
+corresponding component of $a(\cos\theta_a,\sin\theta_a)-
+Kb(\cos\theta_b,\sin\theta_b)$, since $K\ge1$. Sum and use
+$2(1-\cos t)\le t^2$. If $a<Kb$, for nonnegative components
+$c,d$ of the respective unit vectors,
+$F(ac,bd)\le a^2(c-d)^2$, and $a^2\le Kab$.
+
+Choose a nonincreasing $\cos^2\theta(R)$ and take an optimizing
+finite law for $c_n$. Draw an independent integer radius $J$
+with $\Pr(J\ge j)=\cos^2\theta(j)$, keep the sampled signs on
+$B_J$ and replace every other sign by a fresh independent fair sign.
+The expected cut under this new law is precisely
+\[
+ C_{\rm new}(p)=C_{\rm old}((v')^2)+\|v''\|^2/2 .
+\]
+Indeed a character meeting the randomized exterior is fair.
+The finite dual test on $v'$ and \eqref{bulk} on $v''$ give
+\begin{equation}\label{splitcost}
+ 4Dc_n C_{\rm new}(p)\le H_K^2+
+ K\sum_{\{A,B\}\ {\rm edge}}v_Av_B(\theta_A-\theta_B)^2 .
+\end{equation}
+With $\theta(j)=(\pi/2)\min(j/(n+1),1)$ the sum including $K$
+is at most $\pi^2 KQV/(4(n+1)^2)$: neighboring radii differ by
+at most one, and orienting away from ends gives
+$\sum_{\{A,B\}}v_Av_B\le QV$ by Cauchy--Schwarz.
+Apply \eqref{splitcost} to finite admissible masses and take
+the infimum to prove the first estimate.
+
+For the threshold, use instead the linear multiplier
+$f_A=(1-R(A)/N)_+$ with $N=n+1$. Both cutoffs retain
+the last allowed layer and vanish at the next. We claim, for $K\le Q/3$,
+\begin{equation}\label{taper}
+ X_K(fv)\le (1+1/(N(1-s)))X_K(v),\qquad s=K/Q .
+\end{equation}
+Orient each orbit outwards from the center of its marked set.
+Indeed $R(A)$ is the greatest distance to a mark: translating
+$A$ to a set containing $e$ requires right multiplication by
+the inverse of an element of $A$. If the marks have diameter
+$d$, the greatest distance is $d/2$ plus the distance to the
+midpoint of a diametral path. The two endpoints give this
+maximum since every mark is within $d/2$ of the midpoint.
+For odd $d$ set aside the central edge and use both endpoints
+as roots. On every oriented edge $R$ increases by one.
+
+For parent and child amplitudes $a,b$ put
+\[
+ P(a,b)=F(a,b)-(1-s)(a^2-KQb^2)
+ =s(a-Qb)^2-h(a,b),\qquad h=(a-Kb)^2-F(a,b).
+\]
+With $0\le\phi\le\theta\le1$ we have
+\begin{equation}\label{edgecut}
+ P(\theta a,\phi b)\le P(a,b)+s(\theta-\phi)(\theta a^2-\phi Q^2b^2).
+\end{equation}
+To check this, $h$ vanishes for $a\ge Kb$, and otherwise
+$0\le h\le(Kb-a)^2\le s^2(a-Qb)^2$. In particular $P\ge0$.
+As a function of $b$, $h$ has derivative at most $2K(Kb-a)_+$.
+Consequently
+\[
+ h(a,b)-h(\theta a,\phi b)
+ \le s^2(1-\theta^2+2\theta(\theta-\phi))(a-Qb)^2
+ \le s(1-\theta\phi)(a-Qb)^2 .
+\]
+Here $2Kb(Kb-a)_+\le2s^2(a-Qb)^2$ since $2s\le1$.
+Expansion gives \eqref{edgecut}.
+
+The quantity $(Q-K)^2X_K$ is the sum of $P$ over oriented
+edges, the central edge costs if present, and the root terms
+$(1-s)(KQ+d_i-q)v_i^2$ with $d_i$ children at root $i$.
+The last two types of terms cannot increase under the taper.
+Sum \eqref{edgecut} with $\theta,\phi$ the successive values
+of $f$. All nonroot corrections cancel since $Q^2=q$ and
+the slope is constant until $f$ vanishes. At a root the cost
+is at most $sd_i v_i^2/N$, bounded by its root term divided
+by $N(1-s)$ since $d_i=q$ or $q+1$. This proves \eqref{taper}.
+
+At $K=K_n$ use the random radius above with survival $f^2$.
+The finite dual test gives $2C_{\rm new}(p)\le V+X_K(fv)$.
+Writing $\eta=1/(N(1-s))$ and $L=Q-(Q-K)/(1+\eta)$,
+\eqref{growth} certifies equality at $L$. Hence
+\[
+ (K_c-K_n)/Q\le (L-K_n)/Q=1/(N+1/(1-s))\le1/(n+2).
+\]
+
+Finally, if $K_n>1$, at $K_n$ the minimum over unit amplitudes
+in the ball of $H_K^2/(Q-K)^2-2\min_z C_z$ is zero, by
+compactness, continuity and the finite separation argument.
+At an unoccupied neighbor of a positive entry of this minimizer
+insert amplitude $\epsilon>0$. This decreases energy to first
+order, while new costs are at most $D\epsilon^2$ and no cut
+decreases. The enlarged support is allowed at $n+1$. Thus
+$K_{n+1}>K_n$. Since $K_c>1$ this proves strictness of every
+finite lower bound.
+\end{proof}
+For fixed $q,n$ the test uses $2^{|B_n|}-1$ masses and
+$2^{|B_n|-1}$ sign patterns, where $|B_n|=1+D(q^n-1)/(q-1)$.
+In amplitudes it is a quantified real polynomial condition after
+splitting the positive parts into cases. Real quantifier
+elimination \cite{bpr} thus determines $K_n$ as an algebraic
+number in principle. The bounds give certified approximation. The finite tests grow doubly exponentially
+in radius, and no closed formula for the finite-rank boundary follows.

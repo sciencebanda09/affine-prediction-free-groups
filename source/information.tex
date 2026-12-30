@@ -1,0 +1,166 @@
+\section{The information cost of a sharp sign test}\label{sec:info}
+At $s=K/\sqrt q<1$ write $H=2q(1-s)^2/D$. A law $\pi$
+on $\{z:z_e=-1\}$ is a certificate at $s$ if
+\begin{equation}\label{cert}
+ \J_K(p)\ge H\,\mathbb E_\pi C_z(p)
+\end{equation}
+for every summable nonnegative $p$. Such a law exists precisely
+when $E(K)=T(K)$ by Theorem~\ref{dual}.
+The second shell consists of $D$ rows of $q$ reduced words $wg$
+with fixed final letter $g$. For its sign law $\pi_2$ put
+\[
+ \mathcal H_q(\pi)=D^{-1}\inf_{0\le p\le1}
+ D_{\rm KL}(\pi_2\,\|\,{\rm Bern}(p)^{\otimes Dq}),
+\]
+using nats and identifying negative signs with ones. Allowing a
+separate parameter at every site gives total correlation
+\cite{watanabe} divided by $D$, denoted $\mathcal T_q$.
+Indeed the optimal product matches the marginals by expanding
+the logarithm.
+
+Put $\theta=1/10$, $\lambda_*=\tfrac12\log(5/4)$. For
+$0<\lambda\le\lambda_*$ let $P_\lambda$ be the Poisson law of
+mean $\lambda$ reweighted to have odd probability $\theta$,
+keeping both conditional laws given parity. Put
+$P_0={\rm Bern}(\theta)$. The mean
+\[
+ \beta=\beta(\lambda)=(1-\theta)\lambda\tanh\lambda+
+                   \theta\lambda\coth\lambda
+\]
+increases continuously from $\theta$ to $\lambda_*$, by
+differentiation since $\sinh\lambda\cosh\lambda>\lambda$. Define
+\[
+ a(\beta)=32/81-8\beta/729,\qquad
+ I(\beta)=D_{\rm KL}(P_\lambda\,\|\,{\rm Pois}(\beta)).
+\]
+Thus $a(\theta)=c_*$ and $I(\lambda_*)=0$.
+
+\begin{theorem}\label{entropy}
+For $\theta\le\beta\le\lambda_*$, among sequences of
+certificates at $s=1/3-a(\beta)/q+o(1/q)$ the least possible
+$\liminf\mathcal H_q$ is $I(\beta)$, attained with a limit.
+At $\beta=\theta$ the same holds for $\mathcal T_q$, with value
+\[
+ \theta+(1-\theta)\log(1-\theta)>0 .
+\]
+Thus no product law on the second shell, even with arbitrary
+biases and dependencies with other shells, gives the sharp first
+correction.
+\end{theorem}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.74\linewidth]{entropy.pdf}
+\caption{Minimum relative entropy per generator in Theorem~\ref{entropy}.
+The count law has odd probability $1/10$ throughout. At $\lambda_*$ the
+Poisson law itself meets the parity constraint.}
+\label{fig:entropy}
+\end{figure}
+
+\subsection{Two constraints on the row count}
+With $f$ as in Theorem~\ref{flux}, sample $g$ uniformly
+from $S$ independently of $z$. Write $Y=f_g$ and let $N$
+count negatives among its $q$ children. We claim
+\begin{equation}\label{rowbudget}
+ \Pr(Y=1)=O(1/q),\quad
+ \mathbb E[(1-Y)N]\le\beta+o(1),\quad
+ \Pr(N\ {\rm odd})\ge\theta-o(1).
+\end{equation}
+Use singleton masses $w_j=(9q)^{-j}$ and pair masses
+$p_j=w_j/(8q)$ on outgoing edges from level $j$. As
+$w_j=p_{j-1}-qp_j$ for $j\ge1$, the pair identity in the
+proof of Theorem~\ref{flux} yields
+\[
+ C_z=1+Dp_0+2\sum_{g\to h} p_{|g|}(1-f_g)f_h,\qquad
+ \J_K=\tfrac98\cdot\tfrac98(1-s/3)^2 .
+\]
+The singleton part alone has cost $(9/8)(1-s/3)^2=H+O(1/q)$,
+proving the first assertion by retaining its first two levels.
+Also
+\[
+ q(\J_K-H(1+Dp_0))\longrightarrow 8/9-9a(\beta)/4=2\beta/81 .
+\]
+Keeping just the edges out of level one in the excess cut gives
+the second assertion since $2qHDp_1\to2/81$.
+
+Next take both star orbits from Theorem~\ref{flux}. Give each
+center amplitude one, each neighbor amplitude $z_0/K$, where
+$z_0=5/9$, and extend in amplitude ratio $K/q$. Divide the
+certificate by two. Its left side tends to
+$(1-z_0)^2+8z_0^2$. The centers contribute $H/2$ on the
+right. At a neighbor with $Y=0$ both stars contribute when $N$
+is even. Thus with $x=\Pr(N\ {\rm odd})$,
+\[
+ (1-z_0)^2+8z_0^2\ge4/9+8z_0^2(1-x)-o(1).
+\]
+This proves the third assertion.
+
+\subsection{The entropy lower bound}
+Write $R_q$ for the law of $N$. The first two conditions in
+\eqref{rowbudget} imply tightness along $q\to\infty$, and any
+subsequential limit $R$ has mean $\mu\le\beta$ by truncating
+$N$ before taking limits. Its odd probability is at least $\theta$.
+By entropy subadditivity over rows, the log-sum inequality on
+each count and convexity under row averaging,
+\[
+ \mathcal H_q\ge\inf_p D_{\rm KL}(R_q\,\|\,{\rm Bin}(q,p)).
+\]
+On a subsequence with bounded cost, $qp$ for minimizing $p$
+stays bounded, since otherwise the binomial escapes every finite
+set. Passing to a further subsequence where $qp\to u$ gives the
+lower bound $D_{\rm KL}(R\,\|\,{\rm Pois}(u))$. Indeed one may
+first merge the tail into one atom, then let the cutoff diverge.
+Minimizing over $u$ gives $u=\mu$.
+
+We give the information projection argument \cite{csiszar} for
+the curve in Figure~\ref{fig:entropy}. For $\mu>\theta$ choose $\gamma$ with $\beta(\gamma)=\mu$.
+The log ratio of $P_\gamma$ to $\mathrm{Pois}(\mu)$ is affine
+in the count and the odd indicator, with nonnegative coefficient
+on the latter since $\mathrm{Pois}(\gamma)$ has odd probability
+at most $\theta$. Taking expectations under $R$ and using
+$D_{\rm KL}(R\,\|\,P_\gamma)\ge0$ gives the bound $I(\mu)$.
+At $\mu=\theta$ necessarily $R=P_0$. Finally $I$ is continuous
+and $I'(\mu)=\log(\gamma/\mu)\le0$ in the interior. Indeed
+\[
+ I(\mu)=D_{\rm KL}({\rm Bern}(\theta)\,\|\,{\rm Bern}((1-e^{-2\gamma})/2))
+       +\mu\log(\gamma/\mu)+\mu-\gamma,
+\]
+whose partial derivative in $\gamma$ vanishes at $\mu=\beta(\gamma)$.
+Reweighting towards odd counts increases the mean, so $\mu\ge\gamma$.
+Hence $I(\mu)\ge I(\beta)$.
+
+\subsection{Rigidity at the endpoint}
+At $\beta=\theta$, $R_q\to\mathrm{Bern}(\theta)$ and
+$\mathbb E[(1-Y)N]\to\theta$ by \eqref{rowbudget}.
+Consequently the slack in \eqref{cert} for the singleton and
+pair construction is $o(1/q)$. Each part separately has
+nonnegative slack. Let $p_i=\Pr(f_i=1)$ at a site $|i|=2$.
+In the singleton test multiply the amplitude there by $1+u_i$,
+$|u_i|\le1/4$. All incident hinges keep their direction, and no
+two changed sites are adjacent. The slack changes by
+\[
+ \sum_{|i|=2} w_2
+ \left[2u_i\left(\frac qD(1-10s/3+s^2)-Hp_i\right)
+       +u_i^2\left(\frac{q+K^2}D-Hp_i\right)\right].
+\]
+Taking $u_i=p_i/4$ gives $\sum_{|i|=2}p_i^2=o(q)$ since
+$1-10s/3+s^2=O(1/q)$, $H\to8/9$ and $w_2=1/(81q^2)$.
+Indeed the bracket is at most $-p_i^2/4+O(q^{-2})$ by
+Young's inequality.
+
+For all but $o(D)$ rows, the product of the true marginals
+has count law within $o(1)$ in total variation of a Poisson
+law of the same mean by Le Cam's bound \cite{lecam}. Couple each Bernoulli variable to a
+Poisson variable with error $O(p_i^2)$ and sum. In each such
+product law with mean $u$, the expectation of
+\[
+ F(k)=e^\theta\big[(1-\theta)\mathbf1_{k=0}+\mathbf1_{k=1}\big]
+\]
+is at most $1+o(1)$, since $e^{\theta-u}(1-\theta+u)\le1$.
+Apply $D_{\rm KL}(P\|Q)\ge
+\mathbb E_P\log(F+\epsilon)-\log\mathbb E_Q(F+\epsilon)$
+to each row and its product law, then average. The excluded
+rows cost $o(1)$ for fixed $\epsilon>0$ by boundedness.
+Using $R_q\to P_0$ and then $\epsilon\downarrow0$ proves
+the claimed lower bound for $\mathcal T_q$.
+
