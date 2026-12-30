@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Research paper on affine prediction of finite-dimensional representations of Bernoulli configurations on free groups, with sharp error and entropy results.">
+<meta name="theme-color" content="#f4f6f5">
+<title>Phase Transitions in Affine Prediction on Free Groups</title>
+<style>
+:root{--ink:#162321;--muted:#54635f;--paper:#f4f6f5;--card:#fff;--line:#d8e0dd;--green:#146b5b;--lime:#cfe3a1;--deep:#0b2926;--width:1120px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.62}
+a{color:var(--green);text-underline-offset:3px}
+a:hover{color:#0a473d}
+.wrap{width:min(var(--width),calc(100% - 44px));margin:auto}
+.topbar{height:58px;border-bottom:1px solid var(--line);display:flex;align-items:center;font-size:.84rem;color:var(--muted)}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center}
+.mark{display:flex;gap:10px;align-items:center;font-weight:650;color:var(--ink)}
+.symbol{width:22px;height:22px;border:1px solid var(--green);border-radius:50%;position:relative}
+.symbol:before,.symbol:after{content:"";position:absolute;background:var(--green)}
+.symbol:before{height:1px;left:3px;right:3px;top:10px;transform:rotate(-38deg)}
+.symbol:after{height:1px;left:3px;right:3px;top:10px;transform:rotate(38deg)}
+nav{display:flex;gap:24px}nav a{text-decoration:none;color:var(--muted)}
+.hero{padding:88px 0 66px;background:radial-gradient(ellipse at 85% 5%,#e0ead1 0,transparent 35%),linear-gradient(135deg,#f5f7f5,#edf2ef)}
+.kicker{font-size:.74rem;text-transform:uppercase;letter-spacing:.16em;color:var(--green);font-weight:700}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.045em;line-height:1.08;font-size:clamp(2.7rem,6vw,5.2rem);max-width:940px;margin:20px 0 24px}
+.subtitle{font-family:Georgia,"Times New Roman",serif;color:#44534e;font-size:clamp(1.15rem,2vw,1.5rem);max-width:800px;line-height:1.45}
+.authors{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 26px}
+.author{background:rgba(255,255,255,.72);border:1px solid var(--line);padding:10px 14px;border-radius:5px;font-size:.88rem}
+.author strong{display:block;font-size:.96rem;color:var(--ink)}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.button{display:inline-flex;align-items:center;justify-content:center;padding:11px 17px;border:1px solid var(--green);border-radius:4px;text-decoration:none;font-weight:650;font-size:.9rem}
+.button.primary{background:var(--green);color:white}.button.secondary{color:var(--green);background:rgba(255,255,255,.55)}
+.meta{margin-top:24px;color:var(--muted);font-size:.82rem}
+.section{padding:68px 0;border-top:1px solid var(--line)}
+.section h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.025em;font-size:clamp(1.8rem,3vw,2.5rem);margin:0 0 22px}
+.abstract{max-width:850px;font-family:Georgia,"Times New Roman",serif;font-size:1.14rem;line-height:1.75;color:#34423e}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.result{background:var(--card);border:1px solid var(--line);padding:25px 25px 24px;border-radius:5px}
+.result .num{font-family:Georgia,serif;font-size:1.8rem;color:var(--green)}
+.result h3{font-family:Georgia,serif;font-size:1.23rem;font-weight:500;margin:8px 0}
+.result p{font-size:.93rem;color:var(--muted);margin:0}
+.figure-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.figure{background:var(--card);border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.figure img{display:block;width:100%;height:210px;object-fit:contain;background:white;padding:12px}
+.figure figcaption{padding:14px 16px 17px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+.figure strong{display:block;color:var(--ink);margin-bottom:4px}
+.callout{background:var(--deep);color:#edf5ef;border-radius:5px;padding:30px;display:grid;grid-template-columns:1fr auto;gap:22px;align-items:center}
+.callout h2{margin:0 0 8px;color:#fff}.callout p{margin:0;color:#c2d1ca}.callout .button{border-color:var(--lime);color:var(--deep);background:var(--lime);white-space:nowrap}
+.cite{background:#e9eeeb;border:1px solid var(--line);padding:18px 20px;overflow:auto;border-radius:4px;font: .85rem/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}
+.method{max-width:900px;color:#45534f;font-size:.91rem}
+footer{padding:30px 0 42px;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+@media(max-width:760px){.hero{padding:60px 0 48px}.grid{grid-template-columns:1fr}.figure-grid{grid-template-columns:1fr}.figure img{height:auto;max-height:280px}.callout{grid-template-columns:1fr}.callout .button{justify-self:start}nav{gap:12px;font-size:.78rem}.hide-small{display:none}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><a class="mark" href="#" style="text-decoration:none"><span class="symbol" aria-hidden="true"></span><span>Mathematical research</span></a><nav aria-label="Main navigation"><a href="#paper">Paper</a><a href="#results">Results</a><a href="#figures">Figures</a><a href="#citation">Citation</a></nav></div></header>
+<main>
+<section class="hero" id="paper"><div class="wrap">
+<div class="kicker">Preprint · 2026</div>
+<h1>Phase Transitions in Affine Prediction on Free Groups</h1>
+<div class="subtitle">A sharp comparison of finite-dimensional representations, prediction error, and entropy</div>
+<div class="authors">
+<div class="author"><strong>Shashank Dev</strong>Syntheta AI · Corresponding author</div>
+<div class="author"><strong>Jay Aditya</strong>University of Windsor</div>
+<div class="author"><strong>Hardit Singh</strong>Purdue University</div>
+</div>
+<div class="actions"><a class="button primary" href="spectral.pdf">Read the paper (PDF)</a><a class="button secondary" href="source/main.tex">LaTeX source</a></div>
+<div class="meta">Shashank Dev · <a href="https://orcid.org/0009-0008-7568-4036">ORCID 0009-0008-7568-4036</a></div>
+</div></section>
+
+<section class="section"><div class="wrap"><div class="kicker">Overview</div><h2>Abstract</h2>
+<p class="abstract">Assign independent fair signs to the vertices of a free group. Encode the configuration in a finite-dimensional Euclidean unit ball, requiring opposite signs at the identity to map at distance at least one. How accurately can nonexpansive affine maps predict the encoding after one generator step?</p>
+<p class="abstract">For rank b ≥ 2, the optimal worst-generator root mean square error equals (√(2b−1)−1)/(2√b) for b ≤ 6, and is strictly smaller for b ≥ 7. The same infimum holds for uniform error. Allowing expansion produces a single transition to equality in each higher rank. Writing q = 2b−1, the transition in operator norm is located at √q/3 − (1436/3645)q<sup>−1/2</sup> + Θ(q<sup>−3/2</sup>).</p>
+<p class="abstract">The transition also has an information cost. The paper determines the least relative entropy of a certifying sign law on the second shell from an iid law, as a function of the first correction. At the sharp correction, optimizing over all product laws still costs asymptotically 1/10 + (9/10) log(9/10) nats per generator. A parity constraint on the row counts gives the lower bound, and a reweighted Poisson law attains it. At every finite rank above six, all exact certificates have the same one-site probabilities.</p>
+</div></section>
+
+<section class="section" id="results"><div class="wrap"><div class="kicker">At a glance</div><h2>Principal results</h2>
+<div class="grid">
+<article class="result"><div class="num">01</div><h3>Sharp rank transition</h3><p>The benchmark is optimal through rank six. From rank seven onward the optimal prediction error is strictly smaller.</p></article>
+<article class="result"><div class="num">02</div><h3>Expansion threshold</h3><p>The paper locates the operator-norm transition and identifies its first asymptotic correction, 1436/3645.</p></article>
+<article class="result"><div class="num">03</div><h3>Entropy cost</h3><p>A parity constraint yields a lower bound on the relative-entropy cost, attained asymptotically by a reweighted Poisson law.</p></article>
+<article class="result"><div class="num">04</div><h3>Marginal rigidity</h3><p>For every finite rank above six, exact certificates share the same one-site probabilities.</p></article>
+</div></div></section>
+
+<section class="section" id="figures"><div class="wrap"><div class="kicker">Selected visuals from the manuscript</div><h2>Figures</h2>
+<div class="figure-grid">
+<figure class="figure"><img src="site-assets/limiting-profile.png" alt="Limiting profile and error margin plots"><figcaption><strong>Limiting profile and margin</strong>Comparison profile and its error margin.</figcaption></figure>
+<figure class="figure"><img src="site-assets/entropy-cost.png" alt="Relative entropy cost curve"><figcaption><strong>Entropy cost</strong>Minimum relative entropy per generator along the transition.</figcaption></figure>
+<figure class="figure"><img src="site-assets/tree-shells.png" alt="Marked shells in a regular tree"><figcaption><strong>Tree-shell geometry</strong>Marked rows and local structure used in the argument.</figcaption></figure>
+</div></div></section>
+
+<section class="section"><div class="wrap"><div class="callout"><div><h2>Paper and source</h2><p>Read the full manuscript or inspect the LaTeX source and figures.</p></div><div class="actions"><a class="button" href="spectral.pdf">Paper PDF</a><a class="button" href="source/main.tex">LaTeX source</a></div></div></div></section>
+
+<section class="section" id="citation"><div class="wrap"><div class="kicker">Citation</div><h2>Cite this preprint</h2>
+<pre class="cite"><code>@misc{dev2026affineprediction,
+  author = {Dev, Shashank and Aditya, Jay and Singh, Hardit},
+  title  = {Phase Transitions in Affine Prediction on Free Groups},
+  year   = {2026},
+  note   = {Preprint}
+}</code></pre>
+<h2 style="margin-top:42px">Methodology and tools</h2>
+<p class="method">Shashank Dev’s mathematical contributions and verification are described in the manuscript. OpenAI Codex assistance is disclosed there in three areas: manuscript preparation and reference checks, proof development and review, and computation including Lean formalization. Selected Lean formalizations and computational checks do not cover the complete paper.</p>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Phase Transitions in Affine Prediction on Free Groups</span><span>Shashank Dev · Jay Aditya · Hardit Singh · 2026</span></div></footer>
+</body>
+</html>
+

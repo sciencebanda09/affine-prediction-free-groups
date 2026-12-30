@@ -7,5 +7,6 @@
 
 # Figure previews are already included with the LaTeX source
 /assets/
+!/site-assets/
 
 /zenodo-creators.json
