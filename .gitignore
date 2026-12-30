@@ -10,3 +10,5 @@
 !/site-assets/
 
 /zenodo-creators.json
+
+/source/.build/

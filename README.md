@@ -4,9 +4,9 @@
 
 **Shashank Dev** · **Jay Aditya** · **Hardit Singh**
 
-Independent mathematical research preprint · 2026
+Independent mathematical research preprint · 2026 · [Zenodo DOI](https://doi.org/10.5281/zenodo.25808374)
 
-[Read the paper](spectral.pdf) · [Browse the LaTeX source](source/main.tex)
+[Read the paper](spectral.pdf) · [Browse the LaTeX source](source/main.tex) · [Zenodo record](https://zenodo.org/records/25808375)
 
 ---
 

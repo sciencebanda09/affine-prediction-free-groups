@@ -13,7 +13,8 @@ authors:
     given-names: Hardit
     affiliation: "Purdue University"
 type: article
-date-released: "2026-12-31"
+date-released: "2026-12-30"
+doi: "10.5281/zenodo.25808374"
 abstract: >-
   We study affine prediction of measurable finite-dimensional encodings of
   Bernoulli configurations on free groups under a sign-separation constraint.
